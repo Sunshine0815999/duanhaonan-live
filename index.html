@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>段浩男 | Haonan Duan — duanhaonan.live</title>
+  <meta name="description" content="段浩男 (Haonan Duan) — 中央财经大学金融学本科生 | 金融计量、行为金融、公司金融与金融风险管理" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f3f4f6;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --border: #1f2937;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --tag-bg: #1e293b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--subtle);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .edu-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Language visibility */
+    [data-lang="zh"] .en { display: none; }
+    [data-lang="en"] .zh { display: none; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">duanhaonan<span>.live</span></a>
+      <nav class="nav-links">
+        <a href="#about"><span class="zh">教育背景</span><span class="en">Education</span></a>
+        <a href="#focus"><span class="zh">研究兴趣</span><span class="en">Interests</span></a>
+        <a href="#projects"><span class="zh">项目与实证</span><span class="en">Projects</span></a>
+        <a href="#skills"><span class="zh">技术栈</span><span class="en">Skills</span></a>
+        <a href="#contact"><span class="zh">联系我</span><span class="en">Contact</span></a>
+      </nav>
+      <div class="controls">
+        <button class="btn-ghost" id="langToggle" type="button">EN</button>
+        <button class="btn-ghost" id="themeToggle" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="zh">中央财经大学 · 金融学本科生</span>
+        <span class="en">CUFE · Undergraduate in Finance</span>
+      </div>
+      <h1>
+        <span class="zh">你好，我是段浩男</span>
+        <span class="en">Hi, I'm Haonan Duan</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="zh">
+          中央财经大学金融学院本科在读。关注<strong>金融计量实证、行为金融学、公司金融与金融风险管理</strong>，习惯用 Python 与严谨的计量方法把金融理论转化为可复现的数据研究。
+        </span>
+        <span class="en">
+          Undergraduate student in Finance at the Central University of Finance and Economics (CUFE). Focused on <strong>Financial Econometrics, Behavioral Finance, Corporate Finance, and Risk Management</strong>, combining financial theory with reproducible empirical research in Python.
+        </span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:sunshine0815999@gmail.com">
+          <span class="zh">发送邮件</span>
+          <span class="en">Email Me</span>
+        </a>
+        <a class="btn-outline" href="#projects">
+          <span class="zh">查看研究与项目</span>
+          <span class="en">View Projects</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="about">
+      <h2 class="section-title">
+        <span class="zh">教育背景</span>
+        <span class="en">Education</span>
+      </h2>
+      <div class="card edu-card">
+        <div>
+          <h3>
+            <span class="zh">中央财经大学（CUFE）</span>
+            <span class="en">Central University of Finance and Economics (CUFE)</span>
+          </h3>
+          <p>
+            <span class="zh">金融学院 · 金融学专业（全日制本科在读）</span>
+            <span class="en">School of Finance · B.A. in Finance (Full-time Undergraduate)</span>
+          </p>
+          <div class="tags">
+            <span class="tag"><span class="zh">金融计量学</span><span class="en">Financial Econometrics</span></span>
+            <span class="tag"><span class="zh">公司金融</span><span class="en">Corporate Finance</span></span>
+            <span class="tag"><span class="zh">行为金融学</span><span class="en">Behavioral Finance</span></span>
+            <span class="tag"><span class="zh">国际金融</span><span class="en">International Finance</span></span>
+            <span class="tag"><span class="zh">金融风险管理</span><span class="en">Risk Management</span></span>
+            <span class="tag"><span class="zh">固定收益与衍生品</span><span class="en">Fixed Income &amp; Derivatives</span></span>
+          </div>
+        </div>
+        <div class="meta">2024 – 2028 · Beijing</div>
+      </div>
+    </section>
+
+    <!-- Research Interests -->
+    <section id="focus">
+      <h2 class="section-title">
+        <span class="zh">核心方向与兴趣</span>
+        <span class="en">Academic Focus</span>
+      </h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="zh">金融计量与时间序列实证</span><span class="en">Financial Econometrics &amp; Empirical Asset Pricing</span></h3>
+          <p>
+            <span class="zh">时间序列建模（ARMA / GARCH / 面板回归 / Fama-MacBeth）、波动率预测、稳健性检验与可复现学术论文实证流程。</span>
+            <span class="en">Time-series modeling (ARMA / GARCH / Panel Regression / Fama-MacBeth), volatility forecasting, robustness checks, and reproducible empirical replication.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="zh">行为金融与市场异象</span><span class="en">Behavioral Finance &amp; Market Anomalies</span></h3>
+          <p>
+            <span class="zh">前景理论、投资者情绪测度、处置效应、动量与反转效应，以及管理者非理性对公司投融资决策的影响。</span>
+            <span class="en">Prospect theory, investor sentiment measurement, disposition effect, momentum/reversal anomalies, and managerial irrationality in corporate decisions.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="zh">公司金融与资本市场</span><span class="en">Corporate Finance &amp; Capital Markets</span></h3>
+          <p>
+            <span class="zh">股权再融资（SEO / 定增）、股利政策与迎合理论、信息不对称、代理成本与公司治理机制分析。</span>
+            <span class="en">Equity financing (SEO / private placements), dividend catering, information asymmetry, agency costs, and corporate governance.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="zh">金融风险管理与衍生品定价</span><span class="en">Risk Management &amp; Derivatives</span></h3>
+          <p>
+            <span class="zh">VaR / ES 风险度量、久期与凸性对冲、期权二叉树与 Black-Scholes 定价以及宏观审慎监管框架。</span>
+            <span class="en">VaR / ES risk metrics, duration &amp; convexity hedging, binomial &amp; Black-Scholes option pricing, and macroprudential regulation.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">
+        <span class="zh">研究项目与实践</span>
+        <span class="en">Selected Projects</span>
+      </h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="meta"><span class="zh">金融计量学 · 团队论文复刻</span><span class="en">Financial Econometrics · Paper Replication</span></div>
+          <h3><span class="zh">学术论文 Python 实证复刻与稳健性拓展</span><span class="en">Reproducible Empirical Paper Replication in Python</span></h3>
+          <p>
+            <span class="zh">围绕实证金融核心文献完成数据清洗、面板与截面回归复现、口径差异排查及完整学术复刻报告撰写。</span>
+            <span class="en">End-to-end data cleaning, empirical model replication, specification diagnostics, and structured academic reporting in Python.</span>
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Tidy Finance</span>
+            <span class="tag">Panel / Fama-MacBeth</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="meta"><span class="zh">大学生创新创业训练计划（大创）</span><span class="en">Undergraduate Innovation Research</span></div>
+          <h3><span class="zh">金融数据清洗与多指标实证分析</span><span class="en">Financial Data Engineering &amp; Empirical Modeling</span></h3>
+          <p>
+            <span class="zh">构建多口径核心实证指标体系，运用 Python 与计量软件开展数据检验、可视化展示与研究报告整理。</span>
+            <span class="en">Multi-specification financial indicator construction, statistical testing, and publication-ready visualization workflows.</span>
+          </p>
+          <div class="tags">
+            <span class="tag">pandas / statsmodels</span>
+            <span class="tag">Stata</span>
+            <span class="tag">LaTeX / Typst</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">
+        <span class="zh">工具与技术栈</span>
+        <span class="en">Tools &amp; Technical Stack</span>
+      </h2>
+      <div class="card">
+        <div class="tags" style="margin-top: 0;">
+          <span class="tag">Python (pandas / numpy / statsmodels / pyfixest / scikit-learn)</span>
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Stata 19</span>
+          <span class="tag">IBM SPSS</span>
+          <span class="tag">LaTeX &amp; Typst</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">Excel (Solver / Analysis ToolPak)</span>
+          <span class="tag">AI-Assisted Research Workflows</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">
+        <span class="zh">联系方式</span>
+        <span class="en">Contact</span>
+      </h2>
+      <div class="card">
+        <p style="margin-bottom: 14px;">
+          <span class="zh">欢迎学术交流、科研竞赛合作或实习机会联系：</span>
+          <span class="en">Feel free to reach out for academic discussions, research collaborations, or internship opportunities:</span>
+        </p>
+        <div class="contact-list">
+          <a class="btn-outline" href="mailto:sunshine0815999@gmail.com">sunshine0815999@gmail.com</a>
+          <a class="btn-outline" href="https://duanhaonan.live">https://duanhaonan.live</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Haonan Duan · duanhaonan.live</div>
+      <div>
+        <span class="zh">Hosted on GitHub Pages</span>
+        <span class="en">Hosted on GitHub Pages</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    const langBtn = document.getElementById("langToggle");
+    const themeBtn = document.getElementById("themeToggle");
+
+    langBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+      root.setAttribute("data-lang", next);
+      langBtn.textContent = next === "zh" ? "EN" : "中文";
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "light" ? "Dark" : "Light";
+    });
+  </script>
+</body>
+</html>
