@@ -3,64 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>段浩男 | Haonan Duan — duanhaonan.live</title>
-  <meta name="description" content="段浩男 (Haonan Duan) — 中央财经大学金融学本科生 | 金融计量、行为金融、公司金融与金融风险管理" />
+  <title>段浩男 | Haonan Duan — Quantitative Finance &amp; Industry Research</title>
+  <meta name="description" content="段浩男 (Haonan Duan) — 中央财经大学金融学本科生 (Top 8.87%, GPA 90.66, CET-6 615) | 金融计量、行业研究、定量建模与 ESG 研究作品集" />
   <style>
     :root {
-      --bg: #f8f9fb;
+      --bg: #f6f8fb;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.11), transparent 42%),
+                 radial-gradient(circle at 88% 16%, rgba(14, 165, 233, 0.10), transparent 38%),
+                 radial-gradient(circle at 50% 90%, rgba(217, 119, 6, 0.06), transparent 45%);
       --surface: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --subtle: #6b7280;
-      --border: #e5e7eb;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
       --accent: #1d4ed8;
+      --accent-2: #0284c7;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
       --accent-soft: #eff6ff;
-      --tag-bg: #f3f4f6;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 6px 18px rgba(29, 78, 216, 0.10), 0 16px 36px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
     }
 
     [data-theme="dark"] {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --text: #f3f4f6;
+      --bg: #070b14;
+      --bg-mesh: radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.18), transparent 42%),
+                 radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.14), transparent 40%),
+                 radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.08), transparent 45%);
+      --surface: #0f172a;
+      --surface-alt: #131c31;
+      --text: #f8fafc;
       --muted: #cbd5e1;
       --subtle: #94a3b8;
-      --border: #1f2937;
+      --border: #1e293b;
       --accent: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-2: #38bdf8;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --accent-soft: rgba(59, 130, 246, 0.16);
       --tag-bg: #1e293b;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.25);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.30);
+      --shadow-hover: 0 8px 24px rgba(59, 130, 246, 0.18), 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.7;
-      transition: background 0.2s ease, color 0.2s ease;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 920px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header */
+    /* Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
@@ -68,16 +86,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 66px;
       gap: 16px;
     }
 
     .brand {
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
-      text-decoration: none;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
     }
 
     .brand span { color: var(--accent); }
@@ -85,32 +120,29 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
       color: var(--muted);
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text);
+      color: var(--accent);
       text-decoration: none;
     }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; }
 
     .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -127,54 +159,83 @@
       padding: 64px 0 36px;
     }
 
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--accent-soft);
       color: var(--accent);
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 25%, transparent);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero-sub {
       font-size: 1.08rem;
       color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 26px;
+      max-width: 780px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 4px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: opacity 0.15s ease;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-primary:hover {
-      opacity: 0.9;
+      transform: translateY(-1px);
+      opacity: 0.95;
       text-decoration: none;
     }
 
@@ -189,23 +250,79 @@
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.92rem;
+      transition: all 0.15s ease;
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
+      transform: translateY(-1px);
       text-decoration: none;
     }
 
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0.85;
+    }
+
+    .kpi-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin-top: 3px;
+    }
+
     /* Sections */
-    section {
-      padding: 28px 0;
+    section { padding: 34px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .section-title {
-      font-size: 1.28rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -214,82 +331,375 @@
     .section-title::before {
       content: "";
       width: 4px;
-      height: 18px;
+      height: 20px;
       border-radius: 4px;
-      background: var(--accent);
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
       display: inline-block;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--subtle);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
       transform: translateY(-2px);
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
     }
 
-    .card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 8px;
+    /* Academic Table + Score Bars */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
     }
 
-    .card p {
-      color: var(--muted);
+    .data-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .score-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-num {
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 26px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 7px;
+      background: var(--tag-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 72px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* Honors List */
+    .honor-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .honor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .honor-pill {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .honor-pill.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .honor-title {
+      font-weight: 700;
       font-size: 0.93rem;
+      color: var(--text);
     }
 
-    .meta {
+    .honor-sub {
       font-size: 0.82rem;
       color: var(--subtle);
-      margin-bottom: 6px;
-      font-weight: 500;
     }
 
-    .tags {
+    /* Filter Tabs */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Project Cards */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card.hidden { display: none; }
+
+    .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .proj-role {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .proj-bullets {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
 
     .tag {
       background: var(--tag-bg);
       color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
     }
 
-    .edu-card {
+    /* Research Visual Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fig-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .fig-wrap {
+      background: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fig-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .fig-card:hover .fig-wrap img { transform: scale(1.03); }
+
+    .fig-caption {
+      padding: 14px 16px;
+    }
+
+    .fig-caption h4 {
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .fig-caption p {
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .tl-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tl-content h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .tl-content p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1100px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    .contact-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .lightbox-close {
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
     }
 
+    /* Footer */
     footer {
-      margin-top: 40px;
-      padding: 28px 0 42px;
+      margin-top: 44px;
+      padding: 28px 0 44px;
       border-top: 1px solid var(--border);
       color: var(--subtle);
       font-size: 0.85rem;
@@ -303,22 +713,33 @@
     [data-lang="zh"] .en { display: none; }
     [data-lang="en"] .zh { display: none; }
 
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .gallery-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 44px 0 24px; }
+      .hero { padding: 40px 0 24px; }
+      .tl-item { grid-template-columns: 1fr; gap: 6px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top">duanhaonan<span>.live</span></a>
+      <a class="brand" href="#top">
+        <span class="brand-mark">HD</span>
+        duanhaonan<span>.live</span>
+      </a>
       <nav class="nav-links">
-        <a href="#about"><span class="zh">教育背景</span><span class="en">Education</span></a>
-        <a href="#focus"><span class="zh">研究兴趣</span><span class="en">Interests</span></a>
-        <a href="#projects"><span class="zh">项目与实证</span><span class="en">Projects</span></a>
-        <a href="#skills"><span class="zh">技术栈</span><span class="en">Skills</span></a>
-        <a href="#contact"><span class="zh">联系我</span><span class="en">Contact</span></a>
+        <a href="#academics"><span class="zh">学业与荣誉</span><span class="en">Academics</span></a>
+        <a href="#projects"><span class="zh">研究与实证</span><span class="en">Research</span></a>
+        <a href="#gallery"><span class="zh">实证图表</span><span class="en">Charts</span></a>
+        <a href="#skills"><span class="zh">技术矩阵</span><span class="en">Skills</span></a>
+        <a href="#leadership"><span class="zh">实践领导力</span><span class="en">Leadership</span></a>
+        <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
       </nav>
       <div class="controls">
         <button class="btn-ghost" id="langToggle" type="button">EN</button>
@@ -330,172 +751,457 @@
   <main id="top" class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="badge">
-        <span class="zh">中央财经大学 · 金融学本科生</span>
-        <span class="en">CUFE · Undergraduate in Finance</span>
+      <div class="hero-top">
+        <div class="badge-row">
+          <span class="badge">
+            <span class="zh">中央财经大学 · 金融学大三本科生</span>
+            <span class="en">CUFE · Finance Junior Undergraduate</span>
+          </span>
+          <span class="badge badge-gold">
+            <span class="zh">全国大学生数学竞赛北京市一等奖</span>
+            <span class="en">CMC First Prize (Beijing, Top 8%)</span>
+          </span>
+        </div>
+
+        <h1>
+          <span class="zh">段浩男 <span class="grad">· 金融计量与行业研究</span></span>
+          <span class="en">Haonan Duan <span class="grad">· Quantitative Finance &amp; Research</span></span>
+        </h1>
+
+        <p class="hero-sub">
+          <span class="zh">
+            立足中央财经大学金融学院，专注<strong>定量实证分析、行业深度研究、金融计量建模与 ESG 测算</strong>。擅长使用 Python、Stata、SPSS 将复杂非结构化数据转化为逻辑严密的研究报告与可视化洞察。
+          </span>
+          <span class="en">
+            Finance undergraduate at Central University of Finance and Economics (CUFE), specializing in <strong>Empirical Econometrics, Industry Deep-Dives, Quantitative Modeling, and ESG Valuation</strong>. Turning raw data into rigorous research reports and publication-grade visual insights with Python, Stata, and SPSS.
+          </span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="mailto:hi@duanhaonan.live">
+            <span class="zh">联系邮箱 · hi@duanhaonan.live</span>
+            <span class="en">Contact · hi@duanhaonan.live</span>
+          </a>
+          <a class="btn-outline" href="#gallery">
+            <span class="zh">浏览实证图表作品</span>
+            <span class="en">Explore Research Charts</span>
+          </a>
+          <a class="btn-outline" href="https://github.com/sunshine0815999-cpu" target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
       </div>
-      <h1>
-        <span class="zh">你好，我是段浩男</span>
-        <span class="en">Hi, I'm Haonan Duan</span>
-      </h1>
-      <p class="hero-sub">
-        <span class="zh">
-          中央财经大学金融学院本科在读。关注<strong>金融计量实证、行为金融学、公司金融与金融风险管理</strong>，习惯用 Python 与严谨的计量方法把金融理论转化为可复现的数据研究。
-        </span>
-        <span class="en">
-          Undergraduate student in Finance at the Central University of Finance and Economics (CUFE). Focused on <strong>Financial Econometrics, Behavioral Finance, Corporate Finance, and Risk Management</strong>, combining financial theory with reproducible empirical research in Python.
-        </span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="mailto:hi@duanhaonan.live">
-          <span class="zh">发送邮件</span>
-          <span class="en">Email Me</span>
-        </a>
-        <a class="btn-outline" href="#projects">
-          <span class="zh">查看研究与项目</span>
-          <span class="en">View Projects</span>
-        </a>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">90.66</div>
+          <div class="kpi-label"><span class="zh">加权平均分 / 100</span><span class="en">Weighted GPA / 100</span></div>
+          <div class="kpi-sub"><span class="zh">专业排名 11/123（Top 8.87%）</span><span class="en">Rank 11/123 (Top 8.87%)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">615</div>
+          <div class="kpi-label"><span class="zh">英语六级 CET-6</span><span class="en">CET-6 English Score</span></div>
+          <div class="kpi-sub"><span class="zh">首考 615 · CET-4 577 · 商务英语 95</span><span class="en">First Attempt · Business English 95</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">99 / 97</div>
+          <div class="kpi-label"><span class="zh">核心数理成绩</span><span class="en">Core Math &amp; Quant</span></div>
+          <div class="kpi-sub"><span class="zh">微积分 99 · 高数 97 · 计量 95</span><span class="en">Calculus 99 · Adv Math 97 · Econ 95</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">50+ 页</div>
+          <div class="kpi-label"><span class="zh">独立实证研报产出</span><span class="en">Empirical Research Output</span></div>
+          <div class="kpi-sub"><span class="zh">覆盖 AI Agent / 消费 / 养老 / ESG</span><span class="en">AI Agent · Consumer · Eldercare · ESG</span></div>
+        </div>
       </div>
     </section>
 
-    <!-- Education -->
-    <section id="about">
-      <h2 class="section-title">
-        <span class="zh">教育背景</span>
-        <span class="en">Education</span>
-      </h2>
-      <div class="card edu-card">
+    <!-- Academics & Honors -->
+    <section id="academics">
+      <div class="section-head">
         <div>
-          <h3>
-            <span class="zh">中央财经大学（CUFE）</span>
-            <span class="en">Central University of Finance and Economics (CUFE)</span>
+          <h2 class="section-title">
+            <span class="zh">学业成绩与核心荣誉</span>
+            <span class="en">Academic Performance &amp; Honors</span>
+          </h2>
+          <p class="section-desc">
+            <span class="zh">中央财经大学金融学院（2024.09 – 至今）· 扎实的数理与计量功底</span>
+            <span class="en">School of Finance, CUFE (Sep 2024 – Present) · Strong quantitative &amp; analytical foundation</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Core Courses Table -->
+        <div class="card">
+          <h3 style="margin-bottom: 14px;">
+            <span class="zh">代表性核心课程成绩</span>
+            <span class="en">Selected Core Coursework</span>
           </h3>
-          <p>
-            <span class="zh">金融学院 · 金融学专业（全日制本科在读）</span>
-            <span class="en">School of Finance · B.A. in Finance (Full-time Undergraduate)</span>
-          </p>
-          <div class="tags">
-            <span class="tag"><span class="zh">金融计量学</span><span class="en">Financial Econometrics</span></span>
-            <span class="tag"><span class="zh">公司金融</span><span class="en">Corporate Finance</span></span>
-            <span class="tag"><span class="zh">行为金融学</span><span class="en">Behavioral Finance</span></span>
-            <span class="tag"><span class="zh">国际金融</span><span class="en">International Finance</span></span>
-            <span class="tag"><span class="zh">金融风险管理</span><span class="en">Risk Management</span></span>
-            <span class="tag"><span class="zh">固定收益与衍生品</span><span class="en">Fixed Income &amp; Derivatives</span></span>
-          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><span class="zh">课程名称</span><span class="en">Course</span></th>
+                <th><span class="zh">类别</span><span class="en">Track</span></th>
+                <th><span class="zh">成绩</span><span class="en">Score</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="zh">微积分（2）</span><span class="en">Calculus II</span></td>
+                <td><span class="tag"><span class="zh">数理</span><span class="en">Math</span></span></td>
+                <td><div class="score-cell"><span class="score-num">99</span><div class="bar-track"><div class="bar-fill" style="width:99%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td><span class="zh">高等数学（2）</span><span class="en">Advanced Mathematics II</span></td>
+                <td><span class="tag"><span class="zh">数理</span><span class="en">Math</span></span></td>
+                <td><div class="score-cell"><span class="score-num">97</span><div class="bar-track"><div class="bar-fill" style="width:97%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td><span class="zh">政治经济学</span><span class="en">Political Economics</span></td>
+                <td><span class="tag"><span class="zh">经济</span><span class="en">Econ</span></span></td>
+                <td><div class="score-cell"><span class="score-num">96</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td><span class="zh">计量经济学</span><span class="en">Econometrics</span></td>
+                <td><span class="tag"><span class="zh">计量</span><span class="en">Quant</span></span></td>
+                <td><div class="score-cell"><span class="score-num">95</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td><span class="zh">商务英语</span><span class="en">Business English</span></td>
+                <td><span class="tag"><span class="zh">语言</span><span class="en">English</span></span></td>
+                <td><div class="score-cell"><span class="score-num">95</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div></td>
+              </tr>
+              <tr>
+                <td><span class="zh">概率论与数理统计</span><span class="en">Probability &amp; Statistics</span></td>
+                <td><span class="tag"><span class="zh">数理</span><span class="en">Stats</span></span></td>
+                <td><div class="score-cell"><span class="score-num">93</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div></div></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="meta">2024 – 2028 · Beijing</div>
+
+        <!-- Honors & Awards -->
+        <div class="card">
+          <h3 style="margin-bottom: 14px;">
+            <span class="zh">学科竞赛与奖学金荣誉</span>
+            <span class="en">Competitions &amp; Scholarships</span>
+          </h3>
+          <ul class="honor-list">
+            <li class="honor-item">
+              <span class="honor-pill gold"><span class="zh">一等奖</span><span class="en">1st Prize</span></span>
+              <div>
+                <div class="honor-title"><span class="zh">全国大学生数学竞赛（CMC）北京市一等奖</span><span class="en">Chinese Mathematics Competitions (CMC) — Beijing 1st Prize</span></div>
+                <div class="honor-sub"><span class="zh">中国数学会认证 · 参赛排名前 8%</span><span class="en">Top 8% among participants</span></div>
+              </div>
+            </li>
+            <li class="honor-item">
+              <span class="honor-pill"><span class="zh">二等奖</span><span class="en">2nd Prize</span></span>
+              <div>
+                <div class="honor-title"><span class="zh">全国大学生英语竞赛（NECCS）北京市二等奖</span><span class="en">National English Competition for College Students — Beijing 2nd Prize</span></div>
+                <div class="honor-sub"><span class="zh">具备独立阅读与撰写英文行业研报能力</span><span class="en">Fluent in overseas equity &amp; industry reports</span></div>
+              </div>
+            </li>
+            <li class="honor-item">
+              <span class="honor-pill gold"><span class="zh">奖学金</span><span class="en">Merit</span></span>
+              <div>
+                <div class="honor-title"><span class="zh">学业优秀奖学金 &amp; 学术科研能力与创新奖学金</span><span class="en">Academic Excellence &amp; Research Innovation Scholarships</span></div>
+                <div class="honor-sub"><span class="zh">中央财经大学金融学院</span><span class="en">School of Finance, CUFE</span></div>
+              </div>
+            </li>
+            <li class="honor-item">
+              <span class="honor-pill"><span class="zh">行研/科研</span><span class="en">Research</span></span>
+              <div>
+                <div class="honor-title"><span class="zh">“今经乐道”优秀报告奖 · “鸿基世业杯”行研大赛优秀奖</span><span class="en">"Jin Jing Le Dao" Outstanding Report &amp; Industry Research Award</span></div>
+                <div class="honor-sub"><span class="zh">2026 年大学生创新创业训练计划（大创）立项</span><span class="en">2026 Undergraduate Innovation Research Grant</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- Research Interests -->
-    <section id="focus">
-      <h2 class="section-title">
-        <span class="zh">核心方向与兴趣</span>
-        <span class="en">Academic Focus</span>
-      </h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3><span class="zh">金融计量与时间序列实证</span><span class="en">Financial Econometrics &amp; Empirical Asset Pricing</span></h3>
-          <p>
-            <span class="zh">时间序列建模（ARMA / GARCH / 面板回归 / Fama-MacBeth）、波动率预测、稳健性检验与可复现学术论文实证流程。</span>
-            <span class="en">Time-series modeling (ARMA / GARCH / Panel Regression / Fama-MacBeth), volatility forecasting, robustness checks, and reproducible empirical replication.</span>
-          </p>
-        </div>
-        <div class="card">
-          <h3><span class="zh">行为金融与市场异象</span><span class="en">Behavioral Finance &amp; Market Anomalies</span></h3>
-          <p>
-            <span class="zh">前景理论、投资者情绪测度、处置效应、动量与反转效应，以及管理者非理性对公司投融资决策的影响。</span>
-            <span class="en">Prospect theory, investor sentiment measurement, disposition effect, momentum/reversal anomalies, and managerial irrationality in corporate decisions.</span>
-          </p>
-        </div>
-        <div class="card">
-          <h3><span class="zh">公司金融与资本市场</span><span class="en">Corporate Finance &amp; Capital Markets</span></h3>
-          <p>
-            <span class="zh">股权再融资（SEO / 定增）、股利政策与迎合理论、信息不对称、代理成本与公司治理机制分析。</span>
-            <span class="en">Equity financing (SEO / private placements), dividend catering, information asymmetry, agency costs, and corporate governance.</span>
-          </p>
-        </div>
-        <div class="card">
-          <h3><span class="zh">金融风险管理与衍生品定价</span><span class="en">Risk Management &amp; Derivatives</span></h3>
-          <p>
-            <span class="zh">VaR / ES 风险度量、久期与凸性对冲、期权二叉树与 Black-Scholes 定价以及宏观审慎监管框架。</span>
-            <span class="en">VaR / ES risk metrics, duration &amp; convexity hedging, binomial &amp; Black-Scholes option pricing, and macroprudential regulation.</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
+    <!-- Research & Quantitative Projects -->
     <section id="projects">
-      <h2 class="section-title">
-        <span class="zh">研究项目与实践</span>
-        <span class="en">Selected Projects</span>
-      </h2>
-      <div class="grid-2">
-        <div class="card">
-          <div class="meta"><span class="zh">金融计量学 · 团队论文复刻</span><span class="en">Financial Econometrics · Paper Replication</span></div>
-          <h3><span class="zh">学术论文 Python 实证复刻与稳健性拓展</span><span class="en">Reproducible Empirical Paper Replication in Python</span></h3>
-          <p>
-            <span class="zh">围绕实证金融核心文献完成数据清洗、面板与截面回归复现、口径差异排查及完整学术复刻报告撰写。</span>
-            <span class="en">End-to-end data cleaning, empirical model replication, specification diagnostics, and structured academic reporting in Python.</span>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <span class="zh">核心行研与定量实证项目</span>
+            <span class="en">Featured Research &amp; Quantitative Projects</span>
+          </h2>
+          <p class="section-desc">
+            <span class="zh">按研究方向筛选 · 全部基于真实调研数据与定量模型</span>
+            <span class="en">Filter by domain · Grounded in real survey data &amp; econometric models</span>
           </p>
-          <div class="tags">
-            <span class="tag">Python</span>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all" type="button"><span class="zh">全部 (4)</span><span class="en">All (4)</span></button>
+          <button class="filter-btn" data-filter="industry" type="button"><span class="zh">行业研究</span><span class="en">Industry</span></button>
+          <button class="filter-btn" data-filter="quant" type="button"><span class="zh">定量建模</span><span class="en">Quantitative</span></button>
+          <button class="filter-btn" data-filter="esg" type="button"><span class="zh">ESG / 测算</span><span class="en">ESG &amp; Valuation</span></button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Project 1: AI Agent Industry Research -->
+        <article class="card project-card" data-tags="industry quant">
+          <div class="proj-meta">
+            <span>2026</span>
+            <span class="proj-role"><span class="zh">行研课题独立作者</span><span class="en">Lead Industry Analyst</span></span>
+          </div>
+          <h3>
+            <span class="zh">AI Agent / Skill 发展及资产化路径深度研究报告</span>
+            <span class="en">AI Agent &amp; Skill Assetization — Deep Industry Research Report</span>
+          </h3>
+          <ul class="proj-bullets">
+            <li><span class="zh">界定 AI Agent（执行主体）与 AI Skill（可复用能力单元）的商业边界，构建四层产业链价值分布与资产化潜力框架。</span><span class="en">Defined commercial boundaries between AI Agents and reusable Skill units across a four-layer industry value chain.</span></li>
+            <li><span class="zh">采用自上而下与自下而上交叉测算 2023–2030 全球 TAM（2026E 中枢 172 亿美元）与中国市场规模（2026E 突破 360 亿元）。</span><span class="en">Cross-validated 2023–2030 Global TAM ($17.2B midpoint in 2026E) and China market size (RMB 36B+ in 2026E).</span></li>
+            <li><span class="zh">输出 6 张出版级定量可视化图表（产业链、竞争格局、技术路线、成熟度模型、市场预测与商业模式雷达图）。</span><span class="en">Authored 6 publication-grade analytical charts covering value chain, competitive landscape, and business model radar.</span></li>
+          </ul>
+          <div class="metric-strip">
+            <span class="tag">AI Agent / Skill</span>
+            <span class="tag"><span class="zh">自上而下+自下而上测算</span><span class="en">TAM Modeling</span></span>
+            <span class="tag"><span class="zh">6 张自制研报图</span><span class="en">6 Custom Charts</span></span>
+          </div>
+        </article>
+
+        <!-- Project 2: Prepared Dish Industry -->
+        <article class="card project-card" data-tags="industry quant">
+          <div class="proj-meta">
+            <span>2025.12 – 2026.03</span>
+            <span class="proj-role"><span class="zh">定量研究负责人</span><span class="en">Quantitative Research Lead</span></span>
+          </div>
+          <h3>
+            <span class="zh">预制菜行业深度研究 — 消费者行为与竞争策略分析</span>
+            <span class="en">Prepared-Dish Industry — Consumer Behavior &amp; Strategy</span>
+          </h3>
+          <ul class="proj-bullets">
+            <li><span class="zh">爬取 <strong>3,267 条</strong>电商评论，运用 Python（Jieba）文本挖掘与情感分析识别核心消费关注维度。</span><span class="en">Scraped <strong>3,267</strong> e-commerce reviews using Python text mining &amp; sentiment analysis to extract key demand drivers.</span></li>
+            <li><span class="zh">基于 <strong>501 份</strong>有效问卷完成因子分析（提取 4 个公因子，累计方差解释率 <strong>66.19%</strong>）与中介效应回归，验证“信任”的完全中介作用。</span><span class="en">Ran factor analysis on <strong>501</strong> surveys (4 factors, <strong>66.19%</strong> cumulative variance) and proved full mediation by consumer trust.</span></li>
+            <li><span class="zh">结合 K-means 聚类（4 类人群）与 AHP-SWOT 模型测算战略强度系数 <strong>0.913</strong>，独立撰写 <strong>30+ 页</strong>定量章节。</span><span class="en">Segmented 4 consumer clusters via K-means and derived a <strong>0.913</strong> AHP-SWOT strength index (30+ page quantitative chapter).</span></li>
+          </ul>
+          <div class="metric-strip">
+            <span class="tag">Python NLP (3,267 reviews)</span>
+            <span class="tag">Factor + Mediation (N=501)</span>
+            <span class="tag">K-means · AHP-SWOT</span>
+          </div>
+        </article>
+
+        <!-- Project 3: AI Elderly Care -->
+        <article class="card project-card" data-tags="industry quant">
+          <div class="proj-meta">
+            <span>2026.03 – 2026.04</span>
+            <span class="proj-role"><span class="zh">研究组长 &amp; 数据分析负责人</span><span class="en">Team Lead &amp; Data Lead</span></span>
+          </div>
+          <h3>
+            <span class="zh">人工智能养老产品行业研究 — 产品适配性分析</span>
+            <span class="en">AI-Powered Elderly-Care Products — Adaptability Analysis</span>
+          </h3>
+          <ul class="proj-bullets">
+            <li><span class="zh">构建“技术–功能–心理–场景–成本”<strong>五维 20 指标</strong>适配性评价模型与李克特量表。</span><span class="en">Built a 5-dimension, 20-indicator adaptability evaluation model and structured Likert-scale survey.</span></li>
+            <li><span class="zh">统筹 <strong>192 份</strong>调研问卷与三款核心产品实测（响应速度、抗干扰能力、紧急求助成功率），量化输出五维综合得分。</span><span class="en">Coordinated <strong>192</strong> survey responses and benchmark tests across 3 products (latency, noise resistance, SOS success rate).</span></li>
+            <li><span class="zh">分组检验发现年龄、居住模式与收入显著影响适配评价，提出三重错配归因及三维优化落地策略。</span><span class="en">Identified statistically significant demographic drivers and formulated a 3-fold mismatch attribution &amp; optimization framework.</span></li>
+          </ul>
+          <div class="metric-strip">
+            <span class="tag"><span class="zh">五维 20 指标体系</span><span class="en">5D Evaluation Model</span></span>
+            <span class="tag">N=192 + Lab Tests</span>
+            <span class="tag">SPSS / Stata</span>
+          </div>
+        </article>
+
+        <!-- Project 4: ESG & Carbon Neutrality -->
+        <article class="card project-card" data-tags="esg quant">
+          <div class="proj-meta">
+            <span>2025.06 – 2025.09</span>
+            <span class="proj-role"><span class="zh">定量模型负责人</span><span class="en">Quantitative Model Lead</span></span>
+          </div>
+          <h3>
+            <span class="zh">纺织服装行业 ESG 与碳中和路径研究</span>
+            <span class="en">Textile &amp; Apparel ESG &amp; Carbon-Neutrality Valuation</span>
+          </h3>
+          <ul class="proj-bullets">
+            <li><span class="zh">搭建六维供应商减排能力评价体系，完成 6 家核心供应商分类画像与差异化脱碳路径设计。</span><span class="en">Constructed a 6-dimension supplier decarbonization scoring model profiling 6 core supply-chain partners.</span></li>
+            <li><span class="zh">建立动态成本效益财务模型，测算四大减排项目合计净现值 <strong>NPV = 53,990 万元</strong>，并规划三年累计减排 <strong>30%</strong> 实施路线图。</span><span class="en">Built a DCF cost-benefit model estimating <strong>RMB 539.9M</strong> combined NPV across 4 projects and a 3-year <strong>30%</strong> emission reduction roadmap.</span></li>
+          </ul>
+          <div class="metric-strip">
+            <span class="tag">ESG &amp; Decarbonization</span>
+            <span class="tag">NPV ¥539.9M Model</span>
+            <span class="tag">3-Year -30% Roadmap</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Research Visual Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <span class="zh">行研实证图表精选</span>
+            <span class="en">Selected Research Visualizations</span>
+          </h2>
+          <p class="section-desc">
+            <span class="zh">摘自《AI Agent / Skill 发展及资产化路径研究报告》· 点击任意图表可全屏放大查看</span>
+            <span class="en">From the AI Agent &amp; Skill Industry Research Report · Click any chart to view full-screen</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="fig-card" data-title="图 1：AI Agent 产业链价值分布与资产化潜力">
+          <div class="fig-wrap">
+            <img src="fig1_industry_value_chain.png" alt="AI Agent 产业链价值分布与资产化潜力" loading="lazy" />
+          </div>
+          <figcaption class="fig-caption">
+            <h4><span class="zh">AI Agent 产业链价值分布与资产化潜力</span><span class="en">AI Agent Value Chain &amp; Assetization Potential</span></h4>
+            <p><span class="zh">量化拆解上中下游价值占比与资产化壁垒（可确权、可定价、可交易、可复用）</span><span class="en">Quantifying value share and assetization barriers across upstream, midstream, and downstream layers</span></p>
+          </figcaption>
+        </figure>
+
+        <figure class="fig-card" data-title="图 2：AI Agent 全球与中国市场规模增长预测 (2023–2030)">
+          <div class="fig-wrap">
+            <img src="fig5_market_size.png" alt="AI Agent 全球与中国市场规模增长预测" loading="lazy" />
+          </div>
+          <figcaption class="fig-caption">
+            <h4><span class="zh">全球与中国市场规模预测（2023–2030E）</span><span class="en">Global &amp; China Market Size Forecast (2023–2030E)</span></h4>
+            <p><span class="zh">双轴交叉测算全球 TAM（亿美元）与中国市场规模（亿元）及关键拐点事件</span><span class="en">Dual-axis projection of Global TAM ($B) and China market (RMB B) with structural inflection markers</span></p>
+          </figcaption>
+        </figure>
+
+        <figure class="fig-card" data-title="图 3：AI Agent 细分赛道竞争格局定位">
+          <div class="fig-wrap">
+            <img src="fig2_competitive_landscape.png" alt="AI Agent 竞争格局" loading="lazy" />
+          </div>
+          <figcaption class="fig-caption">
+            <h4><span class="zh">核心赛道竞争格局与壁垒评估</span><span class="en">Competitive Landscape &amp; Moat Matrix</span></h4>
+            <p><span class="zh">对比垂直行业 Agent、基础编排平台与工具链的差异化定位</span><span class="en">Positioning vertical agents, orchestration platforms, and developer toolchains</span></p>
+          </figcaption>
+        </figure>
+
+        <figure class="fig-card" data-title="图 4：AI Agent 主流商业模式多维雷达评估">
+          <div class="fig-wrap">
+            <img src="fig6_business_model_radar.png" alt="AI Agent 商业模式雷达图" loading="lazy" />
+          </div>
+          <figcaption class="fig-caption">
+            <h4><span class="zh">主流商业模式多维雷达对比</span><span class="en">Business Model Multi-Dimensional Radar</span></h4>
+            <p><span class="zh">从毛利水平、复购粘性、可扩展性与定价权对比订阅制、效果付费与 Skill 商店</span><span class="en">Comparing SaaS subscriptions, outcome-based pricing, and Skill marketplaces across core financial metrics</span></p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <span class="zh">定量分析与研究技术矩阵</span>
+            <span class="en">Quantitative &amp; Research Capability Matrix</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;"><span class="zh">编程与计量建模</span><span class="en">Programming &amp; Econometrics</span></h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+            <span class="zh">能够独立完成从数据抓取、清洗到回归建模、稳健性检验与学术图表输出的全流程。</span>
+            <span class="en">End-to-end empirical pipelines from data scraping and cleaning to econometric testing and plotting.</span>
+          </p>
+          <div class="metric-strip" style="border-top:none; padding-top:0;">
+            <span class="tag">Python (Pandas / Matplotlib / Jieba)</span>
+            <span class="tag">pyfixest / statsmodels</span>
+            <span class="tag">Stata 19 MP</span>
+            <span class="tag">IBM SPSS</span>
             <span class="tag">Tidy Finance</span>
-            <span class="tag">Panel / Fama-MacBeth</span>
           </div>
         </div>
+
         <div class="card">
-          <div class="meta"><span class="zh">大学生创新创业训练计划（大创）</span><span class="en">Undergraduate Innovation Research</span></div>
-          <h3><span class="zh">金融数据清洗与多指标实证分析</span><span class="en">Financial Data Engineering &amp; Empirical Modeling</span></h3>
-          <p>
-            <span class="zh">构建多口径核心实证指标体系，运用 Python 与计量软件开展数据检验、可视化展示与研究报告整理。</span>
-            <span class="en">Multi-specification financial indicator construction, statistical testing, and publication-ready visualization workflows.</span>
+          <h3 style="margin-bottom: 10px;"><span class="zh">行业研究与财务测算</span><span class="en">Industry Research &amp; Valuation</span></h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+            <span class="zh">擅长产业链拆解、TAM 交叉测算、NPV 财务成本效益评估、问卷量表设计与深度研报撰写。</span>
+            <span class="en">Value-chain mapping, top-down/bottom-up TAM sizing, DCF/NPV modeling, and executive report writing.</span>
           </p>
-          <div class="tags">
-            <span class="tag">pandas / statsmodels</span>
-            <span class="tag">Stata</span>
-            <span class="tag">LaTeX / Typst</span>
+          <div class="metric-strip" style="border-top:none; padding-top:0;">
+            <span class="tag"><span class="zh">产业链拆解</span><span class="en">Value Chain</span></span>
+            <span class="tag">DCF / NPV</span>
+            <span class="tag">AHP-SWOT</span>
+            <span class="tag">K-means / Factor</span>
+            <span class="tag">Excel Solver</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;"><span class="zh">学术排版与语言</span><span class="en">Publishing &amp; Languages</span></h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+            <span class="zh">英语六级首考 615，具备流利的英文文献精读、海外研报翻译与规范化论文排版能力。</span>
+            <span class="en">CET-6 615 (first attempt); fluent in reading overseas equity research and academic typesetting.</span>
+          </p>
+          <div class="metric-strip" style="border-top:none; padding-top:0;">
+            <span class="tag">CET-6 615</span>
+            <span class="tag">LaTeX &amp; Typst</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag"><span class="zh">计算机二级</span><span class="en">NCRE Level 2</span></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <h2 class="section-title">
-        <span class="zh">工具与技术栈</span>
-        <span class="en">Tools &amp; Technical Stack</span>
-      </h2>
-      <div class="card">
-        <div class="tags" style="margin-top: 0;">
-          <span class="tag">Python (pandas / numpy / statsmodels / pyfixest / scikit-learn)</span>
-          <span class="tag">Jupyter Notebook</span>
-          <span class="tag">Stata 19</span>
-          <span class="tag">IBM SPSS</span>
-          <span class="tag">LaTeX &amp; Typst</span>
-          <span class="tag">Git &amp; GitHub</span>
-          <span class="tag">Excel (Solver / Analysis ToolPak)</span>
-          <span class="tag">AI-Assisted Research Workflows</span>
+    <!-- Leadership & Practice -->
+    <section id="leadership">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <span class="zh">学生工作与社会实践</span>
+            <span class="en">Leadership &amp; Social Impact</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026.01 – 2026.02</div>
+          <div class="tl-content">
+            <h4><span class="zh">“返家乡”母校宣讲活动 · 团队核心宣讲者</span><span class="en">"Return to Hometown" Alma Mater Outreach · Core Presenter</span></h4>
+            <p><span class="zh">面向 <strong>100+</strong> 高三学生分享备考经验与金融学科认知，统筹物资与现场协调，活动满意度达 <strong>92%</strong>。</span><span class="en">Delivered exam &amp; finance-major guidance to <strong>100+</strong> high-school seniors; achieved <strong>92%</strong> participant satisfaction.</span></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2024.09 – 2025.08</div>
+          <div class="tl-content">
+            <h4><span class="zh">中央财经大学青年志愿者协会 · 干事</span><span class="en">CUFE Youth Volunteer Association · Officer</span></h4>
+            <p><span class="zh">统筹中超联赛志愿者招募、培训与现场调度，实现赛事 <strong>0 缺勤</strong>；负责管理 <strong>1,500+</strong> 志愿时长，数据录入零差错。</span><span class="en">Coordinated CSL volunteer operations with <strong>zero absences</strong>; managed <strong>1,500+</strong> volunteer hours with zero errors.</span></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2024.09 – 2025.06</div>
+          <div class="tl-content">
+            <h4><span class="zh">颐和园指路志愿服务项目 · 优秀志愿者</span><span class="en">Summer Palace Wayfinding Program · Outstanding Volunteer</span></h4>
+            <p><span class="zh">累计服务 <strong>50+ 小时</strong>，通过优化高峰时段指引流程将团队服务效率提升 <strong>20%</strong>，获评优秀志愿者称号。</span><span class="en">Served <strong>50+ hours</strong>, streamlined peak-hour guidance workflows (+<strong>20%</strong> efficiency), named Outstanding Volunteer.</span></p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact">
-      <h2 class="section-title">
-        <span class="zh">联系方式</span>
-        <span class="en">Contact</span>
-      </h2>
-      <div class="card">
-        <p style="margin-bottom: 14px;">
-          <span class="zh">欢迎学术交流、科研竞赛合作或实习机会联系：</span>
-          <span class="en">Feel free to reach out for academic discussions, research collaborations, or internship opportunities:</span>
-        </p>
-        <div class="contact-list">
-          <a class="btn-outline" href="mailto:hi@duanhaonan.live">hi@duanhaonan.live</a>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;">
+        <div>
+          <h2 style="font-size:1.3rem; margin-bottom:6px;">
+            <span class="zh">期待与你交流合作</span>
+            <span class="en">Let's Connect</span>
+          </h2>
+          <p style="color:var(--muted); font-size:0.94rem;">
+            <span class="zh">欢迎联系探讨行业研究、金融计量实证、商赛组队或实习机会。</span>
+            <span class="en">Open to industry research internships, quantitative collaborations, and academic discussions.</span>
+          </p>
+        </div>
+        <div class="hero-actions" style="margin-top:0;">
+          <a class="btn-primary" href="mailto:hi@duanhaonan.live">hi@duanhaonan.live</a>
           <a class="btn-outline" href="https://github.com/sunshine0815999-cpu" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn-outline" href="https://duanhaonan.live">https://duanhaonan.live</a>
         </div>
       </div>
     </section>
@@ -503,15 +1209,27 @@
     <footer>
       <div>© <span id="year"></span> Haonan Duan · duanhaonan.live</div>
       <div>
-        <span class="zh">Hosted on GitHub Pages</span>
-        <span class="en">Hosted on GitHub Pages</span>
+        <span class="zh">Central University of Finance and Economics · Beijing</span>
+        <span class="en">Central University of Finance and Economics · Beijing</span>
       </div>
     </footer>
   </main>
 
+  <!-- Lightbox Modal for Research Charts -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxTitle"></span>
+        <button class="lightbox-close" id="lightboxClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Language & Theme toggles
     const root = document.documentElement;
     const langBtn = document.getElementById("langToggle");
     const themeBtn = document.getElementById("themeToggle");
@@ -527,6 +1245,42 @@
       root.setAttribute("data-theme", next);
       themeBtn.textContent = next === "light" ? "Dark" : "Light";
     });
+
+    // Project category filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.getAttribute("data-filter");
+        projectCards.forEach((card) => {
+          const tags = card.getAttribute("data-tags") || "";
+          card.classList.toggle("hidden", f !== "all" && !tags.includes(f));
+        });
+      });
+    });
+
+    // Chart Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".fig-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxTitle.textContent = card.getAttribute("data-title") || img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+
+    const closeLb = () => lightbox.classList.remove("open");
+    lightbox.addEventListener("click", closeLb);
+    lightboxClose.addEventListener("click", closeLb);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
   </script>
 </body>
 </html>
